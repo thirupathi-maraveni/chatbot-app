@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Chatbot 🤖</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      text-align: center;
+      padding: 10px;
+    }
+
+    #chat {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #444;
+      padding: 10px;
+      margin: 10px;
+      background: #1a1a1a;
+    }
+
+    .user {
+      color: cyan;
+      margin: 5px 0;
+    }
+
+    .bot {
+      color: lightgreen;
+      margin: 5px 0;
+    }
+
+    #inputArea {
+      display: flex;
+      margin: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #00adb5;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #008c94;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>My AI Chatbot 🤖</h2>
+
+<div id="chat"></div>
+
+<div id="inputArea">
+  <input id="msg" placeholder="Type a message..." />
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+
+// 🤖 AI Logic
+function getReply(message) {
+  message = message.trim().toLowerCase();
+
+  if (message === "hi" || message === "hello")
+    return "Hello! How can I help you? 😊";
+
+  if (message.includes("how are you"))
+    return "I'm just a bot, but I'm doing great! 🤖";
+
+  if (message.includes("your name"))
+    return "I'm your AI chatbot 😎";
+
+  if (message.includes("bye"))
+    return "Goodbye! Have a nice day 👋";
+
+  if (message.includes("physics"))
+    return "Physics is the study of matter, energy, and motion.";
+
+  if (message.includes("electricity"))
+    return "Electricity is the flow of electric charge.";
+
+  if (message.includes("java"))
+    return "Java is a popular programming language used for apps and software.";
+
+  if (message.includes("python"))
+    return "Python is an easy and powerful programming language.";
+
+  if (message.includes("help"))
+    return "I can answer basic questions! Try asking about science, programming, or greetings 😊";
+
+  return "I don't understand that yet 🤔";
+}
+
+// 📤 Send Message
+function send() {
+  const input = document.getElementById("msg");
+  const chat = document.getElementById("chat");
+
+  const message = input.value.trim();
+  if (message === "") return;
+
+  chat.innerHTML += `<p class="user">You: ${message}</p>`;
+
+  const reply = getReply(message);
+
+  setTimeout(() => {
+    chat.innerHTML += `<p class="bot">Bot: ${reply}</p>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 300);
+
+  input.value = "";
+}
+
+// ⌨️ Enter key support
+document.getElementById("msg").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    send();
+  }
+});
+
+</script>
+
+</body>
+</html>
